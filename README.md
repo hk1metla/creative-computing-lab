@@ -27,6 +27,4 @@ The pool timer starts once, stops cleanly and retains elapsed time on screen. Th
 
 ![The running pool simulation with cushions, pockets and ball positions](assets/pool-table.jpg)
 
-## Source and maintenance
-
-Recovered implementations from Shahzaib Naeem’s project backups, maintained for public review. See [SOURCES.md](SOURCES.md) for origins, third-party components and preparation changes. Run records describe software checks, not independently validated research outcomes.
+Code, assets and external libraries are documented in [SOURCES.md](SOURCES.md).
