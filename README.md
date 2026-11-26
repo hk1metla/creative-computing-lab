@@ -26,5 +26,3 @@ The drawing app uses one object per tool, a toolbox for selection and a shared p
 The pool timer starts once, stops cleanly and retains elapsed time on screen. The canvas was checked in Chromium at 1280 and 390 pixels wide. At phone width the 1200-pixel physics canvas renders at 366 pixels wide. Both applications loaded without a JavaScript page error. All nine drawing tool buttons were present and a focused tool could be selected with Enter.
 
 ![The running pool simulation with cushions, pockets and ball positions](assets/pool-table.jpg)
-
-Code, assets and external libraries are documented in [SOURCES.md](SOURCES.md).
