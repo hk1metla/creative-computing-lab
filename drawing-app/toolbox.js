@@ -21,7 +21,12 @@ function Toolbox() {
 
   //add a new tool icon to the html page
   var addToolIcon = function (icon, name) {
-    var sideBarItem = createDiv("<img src='" + icon + "'></div>");
+    var sideBarItem = createButton("");
+    sideBarItem.attribute("type", "button");
+    sideBarItem.attribute("aria-label", name);
+    sideBarItem.attribute("aria-pressed", "false");
+    var image = createImg(icon, "");
+    image.parent(sideBarItem);
     sideBarItem.class("sideBarItem");
     sideBarItem.id(name + "sideBarItem");
     sideBarItem.parent("sidebar");
@@ -56,6 +61,9 @@ function Toolbox() {
           this.selectedTool.unselectTool();
         }
         //select the tool and highlight it on the toolbar
+        this.tools.forEach(function (tool) {
+          select("#" + tool.name + "sideBarItem").attribute("aria-pressed", String(tool.name === toolName));
+        });
         this.selectedTool = this.tools[i];
         select("#" + toolName + "sideBarItem").style(
           "border",

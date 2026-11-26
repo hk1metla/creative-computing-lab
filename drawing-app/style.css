@@ -115,3 +115,5 @@ canvas {
   width:40px;
   height:40px;
 }
+button.sideBarItem { cursor: pointer; padding: 3px; background: transparent; }
+button.sideBarItem:focus-visible { outline: 3px solid #ffbd32; outline-offset: 1px; }

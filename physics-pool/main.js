@@ -102,6 +102,8 @@ function draw() {
 
 	// update all the objects that require updating
 	ballManager.update();
+	if (timerInterval !== null && !BallManager.redBalls.some(ball => ball.inWorld) &&
+		!BallManager.ColouredBalls.some(ball => ball.inWorld)) stopTimer();
 	cue.update();
 	Engine.update(engine);
 }

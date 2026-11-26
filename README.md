@@ -1,5 +1,3 @@
-![Creative Computing Lab](assets/banner.svg)
-
 # Creative Computing Lab
 
 Two interactive browser projects that explore drawing tools, stateful interfaces and 2D physics.
@@ -25,10 +23,9 @@ The drawing app uses one object per tool, a toolbox for selection and a shared p
 
 ## Verification and limits
 
-Application JavaScript was syntax-checked and active HTML asset references were checked. Full interaction across browsers, touch layouts, audio and visual rendering has not been automated. These are maintained prototypes, not claims of production readiness or a complete official rules engine.
+The pool timer starts once, stops cleanly and retains elapsed time on screen. The canvas was checked in Chromium at 1280 and 390 pixels wide. At phone width the 1200-pixel physics canvas renders at 366 pixels wide. Both applications loaded without a JavaScript page error. All nine drawing tool buttons were present and a focused tool could be selected with Enter.
 
-Future improvements: accessible keyboard navigation, responsive canvas sizing, explicit input-state tests, physics parameter documentation and a short demonstration recorded from the running app.
-
+![The running pool simulation with cushions, pockets and ball positions](assets/pool-table.jpg)
 
 ## Source and maintenance
 

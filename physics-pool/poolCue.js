@@ -78,6 +78,7 @@ class Cue {
 		Body.setVelocity(this.ball.body, { x: 0, y: 0 });
 
 		this.currentState = Cue.states.move;
+		startTimer();
 	}
 
 	/**
@@ -111,6 +112,7 @@ class Cue {
 		});
 
 		this.currentState = Cue.states.move;
+		startTimer();
 	}
 
 	/**
