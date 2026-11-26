@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BlingShot</title>
+
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<!-- Favicon -->
+	<link rel="icon" type="image/x-icon" href="./assets/pool-mark.svg">
+
+	<script src="libraries/matter.js"></script>
+	<script src="libraries/p5.js"></script>
+
+	<script src="completeConfig.js"></script>
+	<script src="createBall.js"></script>
+	<script src="poolWall.js"></script>
+	<script src="poolCushion.js"></script>
+	<script src="poolTable.js"></script>
+	<script src="ballSetup.js"></script>
+	<script src="poolCue.js"></script>
+	<script src="main.js"></script>
+	<script src="timer.js"></script>
+</head>
+
+<body>
+	<!-- Navigation Bar -->
+
+	<nav id="navbar">
+		<!-- Logo Section -->
+		<div id="logo-container">
+			<img src="./assets/pool-mark.svg" alt="Game Logo" id="game-logo">
+		</div>
+
+		<!-- Title Section -->
+		<div id="title-container">
+			<h1 id="game-title">BlingShot Cue</h1>
+		</div>
+
+		<!-- Power-Ups Dropdown -->
+		<div id="power-ups-dropdown" class="dropdown">
+			<button id="power-ups-toggle" class="dropdown-toggle">Power-Ups</button>
+			<div id="power-ups-menu" class="dropdown-menu">
+				<button id="increase-power-button" class="power-up-button"
+					onclick="cue.increasePower(); IncreasePowerIdentifier.style.setProperty('display', 'block');">
+					Double<br>Power
+				</button>
+				<button id="reset-power-button" class="power-up-button"
+					onclick="cue.resetPower(); IncreasePowerIdentifier.style.setProperty('display', 'none');">
+					Normal<br>Power
+				</button>
+				<button id="increase-size-button" class="power-up-button"
+					onclick="cue.increaseSize(); IncreaseSizeIdentifier.style.setProperty('display', 'block');">
+					Double<br>Size
+				</button>
+				<button id="reset-size-button" class="power-up-button"
+					onclick="cue.resetSize(); IncreaseSizeIdentifier.style.setProperty('display', 'none');">
+					Normal<br>Size
+				</button>
+			</div>
+		</div>
+
+		<!-- Stats Section -->
+		<div id="stats-container">
+			<div class="stat">
+				<span>Angle:</span>
+				<span id="angle-value" class="value-box">0</span>
+			</div>
+			<div class="stat">
+				<span>Shot:</span>
+				<span id="power-value" class="value-box">0</span>%
+			</div>
+			<div class="stat">
+				<span>Score:</span>
+				<span id="score-value" class="value-box">0</span>
+			</div>
+		</div>
+	</nav>
+
+	<div id="timer-container">
+		<span id="timer">Time: 0:00</span>
+	</div>
+
+	<div id="control-buttons">
+		<button onclick="startTimer()">Start Timer</button>
+		<button onclick="stopTimer()">Stop Timer</button>
+	</div>
+
+	<div class="menu">
+		<!-- Toggle Button -->
+		<div class="toggle" onclick="toggleMenu()">
+			<ion-icon name="add-outline"></ion-icon>
+		</div>
+
+		<!-- Buttons to Display/Hide -->
+		<div id="menu-buttons" class="hidden">
+			<button id="controller-mode" class="control-button" onclick="switchControllerMode();">
+				Select Mode: <span id="controller-mode-text"></span>
+			</button>
+			<button id="default-position-ball" class="control-button"
+				onclick="ballManager.setAllBallPositionsDefault(); cue.setPlacementState();">
+				Reset (1)
+			</button>
+			<button id="random-position-red" class="control-button"
+				onclick="ballManager.setRedBallRandom(); cue.setPlacementState();">
+				Randomize (2)
+			</button>
+			<button id="random-position-all" class="control-button"
+				onclick="ballManager.setAllBallRandom(); cue.setPlacementState();">
+				Randomize Complete Table (3)
+			</button>
+		</div>
+	</div>
+
+	<!-- Pool Table display with options -->
+	<div id="content">
+		<!-- Table display Section -->
+		<div id="power-ups">
+		</div>
+		<div id="game-wrapper">
+			<div id="game-canvas-container">
+				<!-- P5.js implementation div for auto-generate pool canvas -->
+			</div>
+		</div>
+	</div>
+
+	<!-- Control Buttons Section -->
+	<div id="button-list" class="vertical-button-list"></div>
+	<script>
+		// Toggle the visibility of the menu
+		function toggleMenu() {
+			const menuButtons = document.getElementById("menu-buttons");
+			if (menuButtons.style.display === "flex") {
+				menuButtons.style.display = "none";
+			} else {
+				menuButtons.style.display = "flex";
+			}
+		}
+
+		// Example placeholder functions
+		function resetPosition() {
+			alert("Resetting Ball Positions!");
+		}
+
+		function randomPositionRed() {
+			alert("Randomizing Red Ball Positions!");
+		}
+
+		function randomPositionAll() {
+			alert("Randomizing All Ball Positions!");
+		}
+	</script>
+
+	<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+	<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

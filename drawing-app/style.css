@@ -1,0 +1,117 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+canvas {
+  display: block;
+}
+/* I made a grid template and put all the divs in their positions */
+/* Thier background colors and border are inheirted so that whatever I apply on wrapper they all get the same */
+.wrapper {
+  width: 99%;
+  height: 99vh;
+  min-width: 600px;
+  min-height: 300px;
+  display: grid;
+  grid-template-columns: 45px 300px calc(100% - 345px);
+  grid-template-rows: 45px calc(100% - 225px) 180px;
+}
+.header {
+  background: inherit;
+  border: inherit;
+  grid-row-start: 1;
+  grid-row-end: 2;
+  grid-column-start: 1;
+  grid-column-end: 4;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+.sidebar {
+  background: inherit;
+  border: inherit;
+  grid-row-start: 2;
+  grid-row-end: 3;
+  grid-column-start: 1;
+  grid-column-end: 2;
+  overflow:auto;
+}
+/* //hiding scroll bars in side the sidebar div */
+.sidebar::-webkit-scrollbar{
+  display: none;
+}
+
+.colourPalette {
+  background: inherit;
+  border: inherit;
+  grid-row-start: 3;
+  grid-row-end: 4;
+  grid-column-start: 1;
+  grid-column-end: 3;
+  /*   color pallete css */
+  display: flex;
+  flex-direction: grid;
+  flex-flow: wrap;
+}
+.colourSwatches {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  max-height: 40px;
+  max-width: 40px;
+  margin: 8px;
+  border: 1px solid black;
+}
+.options {
+  background: inherit;
+  border: inherit;
+  grid-row-start: 3;
+  grid-row-end: 4;
+  grid-column-start: 3;
+  grid-column-end: 4;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+#content {
+  background: white;
+  border: inherit;
+  grid-row-start: 2;
+  grid-row-end: 3;
+  grid-column-start: 2;
+  grid-column-end: 4;
+}
+/* I'll change the class of wrapper div to switch between dark and light */
+.background-light {
+  background: white;
+  border: 1px solid black;
+  color: black;
+}
+.background-dark {
+  background: rgb(20, 20, 20);
+  border: 1px solid white;
+  color: white;
+}
+.top-icon {
+  margin: 20px;
+  color: #5271ff;
+  cursor: pointer;
+}
+.top-icon:hover {
+  scale: 1.1;
+}
+.cnvs-icon {
+  position: relative;
+  left: calc(360px - 100%);
+}
+.sideBarItem{
+  width:40px;
+  height:40px;
+  margin:0.2px;
+  margin-bottom:15px;
+}
+.sideBarItem img{
+  width:40px;
+  height:40px;
+}

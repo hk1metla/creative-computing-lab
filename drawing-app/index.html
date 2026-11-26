@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="lib/p5.min.js"></script>
+    <script src="lib/p5.dom.js"></script>
+
+    <script src="sketch.js"></script>
+    <script src="toolbox.js"></script>
+    <script src="colourPalette.js"></script>
+    <script src="helperFunctions.js"></script>
+    <script src="freehandTool.js"></script>
+    <script src="lineToTool.js"></script>
+    <script src="sprayCanTool.js"></script>
+    <script src="mirrorDrawTool.js"></script>
+    <script src="eraser.js"></script>
+    <script src="rectShape.js"></script>
+    <script src="circleShape.js"></script>
+    <script src="triangleShape.js"></script>
+    <script src="starShape.js"></script>
+    <!--   <script src="elipseTool.js"></script> -->
+    <!--   <script src="select.js"></script> -->
+    <!--   <script src="brush.js"></script> -->
+    <!--   <script src="theme.js"></script> -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+
+  <body>
+    <!--     I re arranged the wrapper div and its css -->
+    <div class="wrapper background-light">
+      <div class="header">
+        <span class="material-symbols-outlined theme-change top-icon">
+          sunny
+        </span>
+        <span class="material-symbols-outlined top-icon" id="saveImageButton">
+          download
+        </span>
+        <span class="material-symbols-outlined top-icon" id="clear">
+          clear
+        </span>
+        <span class="material-symbols-outlined top-icon cnvs-icon">
+          CANVAS
+        </span>
+      </div>
+      <div class="content" id="content"></div>
+      <div class="sidebar" id="sidebar"></div>
+      <div class="options"></div>
+      <div class="colourPalette"></div>
+    </div>
+    <script>
+      document.querySelector(".theme-change").addEventListener('click',()=>{
+        if(document.querySelector(".wrapper").className == "wrapper background-light" ){
+          document.querySelector(".wrapper").className = "wrapper background-dark";
+          document.querySelector(".theme-change").innerHTML = "dark_mode";
+        }else{
+          document.querySelector(".wrapper").className = "wrapper background-light";
+          document.querySelector(".theme-change").innerHTML = "sunny";
+        }
+      });
+    </script>
+  </body>
+</html>
